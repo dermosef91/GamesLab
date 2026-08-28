@@ -1,0 +1,125 @@
+/* NEON RUNNER — mobile-first layout */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body { height: 100%; }
+
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #02010a;
+  background-image: radial-gradient(ellipse at 50% 120%, #12082e 0%, #02010a 70%);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Courier New", monospace;
+}
+
+/* Centered, aspect-locked canvas */
+#wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  display: block;
+  background: #05010f;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  box-shadow: 0 0 48px rgba(122, 43, 255, 0.22), 0 0 6px rgba(5, 217, 232, 0.15);
+}
+
+/* ---- Touch controls ---- */
+
+#controls {
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: none; /* buttons re-enable */
+  z-index: 5;
+}
+
+body.touch #controls { display: block; }
+
+.pad {
+  position: absolute;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.pad.left  { left:  calc(16px + env(safe-area-inset-left, 0px)); }
+.pad.right { right: calc(16px + env(safe-area-inset-right, 0px)); }
+
+.btn {
+  pointer-events: auto;
+  width: 62px;
+  height: 62px;
+  border: 2px solid rgba(5, 217, 232, 0.55);
+  border-radius: 14px;
+  color: rgba(5, 217, 232, 0.9);
+  background: rgba(5, 217, 232, 0.07);
+  box-shadow: 0 0 14px rgba(5, 217, 232, 0.14), inset 0 0 10px rgba(5, 217, 232, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(5, 217, 232, 0.8);
+}
+
+.btn.big {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border-color: rgba(255, 42, 109, 0.6);
+  color: rgba(255, 42, 109, 0.9);
+  background: rgba(255, 42, 109, 0.07);
+  box-shadow: 0 0 14px rgba(255, 42, 109, 0.16), inset 0 0 12px rgba(255, 42, 109, 0.08);
+  text-shadow: 0 0 8px rgba(255, 42, 109, 0.8);
+}
+
+.btn.on      { background: rgba(5, 217, 232, 0.28); }
+.btn.big.on  { background: rgba(255, 42, 109, 0.32); }
+
+/* ---- Boot splash ---- */
+
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #05010f;
+  color: #05d9e8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: 6px;
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow: 0 0 12px rgba(5, 217, 232, 0.8);
+  transition: opacity 0.4s;
+}
+
+#boot span {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ff2a6d;
+  text-shadow: 0 0 10px rgba(255, 42, 109, 0.8);
+  animation: bootblink 0.9s steps(2) infinite;
+}
+
+#boot.gone { opacity: 0; pointer-events: none; }
+
+@keyframes bootblink { 50% { opacity: 0.25; } }
