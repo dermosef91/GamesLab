@@ -95,3 +95,11 @@ js/
   ui.js             HUD, menus, level-up cards
   main.js           Game loop, state machine, input
 ```
+
+---
+
+## 🕹️ More Games in this Lab
+
+| Game | Folder |
+|------|--------|
+| ⚡ **Neon Runner** — a cyberpunk retro-pixel jump'n'run | [`neon-runner/`](neon-runner/) |
